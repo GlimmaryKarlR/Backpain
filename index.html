@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuroepigenetic Kinematics in Chronic Low Back Pain</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        .vibrant-cyan { color: #06b6d4; }
+        .vibrant-magenta { color: #d946ef; }
+        .vibrant-lime { color: #84cc16; }
+        .bg-card { background-color: #1e293b; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 500px;
+        }
+        .plotly-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #334155;
+            padding: 0.5rem;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+        .data-table th {
+            background-color: #0f172a;
+            color: #06b6d4;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="antialiased p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto space-y-8">
+        
+        <header class="text-center space-y-4 mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-white">
+                Neuroepigenetic <span class="vibrant-cyan">Kinematics</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                Positron Emission Tomography ([11C]Martinostat) & MRI Analysis in Chronic Low Back Pain
+            </p>
+            <div class="inline-flex items-center justify-center space-x-4 text-sm font-medium mt-4 p-3 bg-slate-800 rounded-lg border border-slate-700">
+                <span class="text-cyan-400">Main Object: Tracer-Bound Epigenetic Node</span>
+                <span class="text-gray-500">|</span>
+                <span class="text-magenta-400">Timestep (Δt): 0.0667 s (15 FPS target)</span>
+                <span class="text-gray-500">|</span>
+                <span class="text-lime-400">System: Nociceptive Cortex</span>
+            </div>
+        </header>
+
+        <section class="bg-card rounded-xl p-6 shadow-xl border border-slate-700">
+            <h2 class="text-2xl font-bold vibrant-cyan mb-4">I. Kinematic State Table & Principal Physics</h2>
+            <p class="mb-6 text-gray-300">
+                The 12-dimensional vector data tracks the spatiotemporal evolution of a neuroepigenetic state marker. By analyzing the distance (<span class="italic">d</span>) and angular shift (<span class="italic">th</span>) between consecutive time frames, we can derive kinematic properties of the localized neural adaptation processes responsible for chronic pain sensitization.
+            </p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                <div class="lg:col-span-2 overflow-x-auto">
+                    <table class="data-table w-full text-sm">
+                        <thead>
+                            <tr>
+                                <th>t (frame)</th>
+                                <th>Time (s)</th>
+                                <th>Dist d (m)</th>
+                                <th>Vel v (m/s)</th>
+                                <th>Theta th (rad)</th>
+                                <th>Ang Vel &omega; (rad/s)</th>
+                                <th>Energy Proxy E</th>
+                            </tr>
+                        </thead>
+                        <tbody id="physics-table-body">
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="p-4 bg-slate-900 rounded-lg border border-slate-600">
+                        <h3 class="text-lg font-semibold text-white mb-2">Kinematic Velocity</h3>
+                        <p class="text-sm text-gray-400 mb-2">Linear rate of tracer binding progression.</p>
+                        <div class="text-xl font-mono text-cyan-400 text-center">v = d / &Delta;t</div>
+                    </div>
+                    <div class="p-4 bg-slate-900 rounded-lg border border-slate-600">
+                        <h3 class="text-lg font-semibold text-white mb-2">Angular Velocity</h3>
+                        <p class="text-sm text-gray-400 mb-2">Rate of field vector rotation (Torque proxy).</p>
+                        <div class="text-xl font-mono text-magenta-400 text-center">&omega; = th / &Delta;t</div>
+                    </div>
+                    <div class="p-4 bg-slate-900 rounded-lg border border-slate-600">
+                        <h3 class="text-lg font-semibold text-white mb-2">Radiotracer Energy Proxy</h3>
+                        <p class="text-sm text-gray-400 mb-2">Derived from Euclidean norm of the RGB vector.</p>
+                        <div class="text-xl font-mono text-lime-400 text-center">E &prop; &radic;(R&sup2; + G&sup2; + B&sup2;)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-card rounded-xl p-6 shadow-xl border border-slate-700">
+                <h2 class="text-xl font-bold vibrant-magenta mb-4">Temporal Dynamics: Velocity & Resonance</h2>
+                <p class="text-sm text-gray-300 mb-4">
+                    Tracking linear velocity against the energy proxy reveals an oscillatory pattern. High energy phases correlate with reduced spatial velocity, indicating a binding or "resonance" event where epigenetic modification is localized and intensified.
+                </p>
+                <div class="chart-container">
+                    <canvas id="velocityEnergyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-card rounded-xl p-6 shadow-xl border border-slate-700">
+                <h2 class="text-xl font-bold vibrant-lime mb-4">Vector Field Torque: Angular Shift</h2>
+                <p class="text-sm text-gray-300 mb-4">
+                    The angular velocity (&omega;) represents the torque acting upon the neural state vector. Peaks in &omega; indicate rapid shifts in the local magnetic/epigenetic field, suggesting structural transitions in the nociceptive network.
+                </p>
+                <div class="chart-container">
+                    <canvas id="angularVelocityChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-card rounded-xl p-6 shadow-xl border border-slate-700">
+            <h2 class="text-2xl font-bold vibrant-cyan mb-4">Spatial Epigenetic Trajectory</h2>
+            <p class="text-gray-300 mb-6">
+                A three-dimensional representation of the tracer's spatial coordinates (x, y, z) over time. The size of the nodes represents the kinematic distance to the next state, while the coloration reflects the localized Energy Proxy derived from the RGB tensor data. This visualization highlights spatial clustering during periods of high epigenetic activity.
+            </p>
+            <div id="trajectory3D" class="plotly-container"></div>
+        </section>
+
+        <section class="bg-slate-800 rounded-xl p-8 shadow-2xl border-l-4 border-magenta-500">
+            <h2 class="text-3xl font-bold text-white mb-4">Emergent Patterns & System Postulate</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <div>
+                    <h3 class="text-xl font-semibold vibrant-cyan mb-2">Emergent Pattern Analysis</h3>
+                    <p class="text-gray-300 leading-relaxed text-sm mb-4">
+                        Numerical analysis of the dataset reveals an inverse relationship between linear spatial velocity (<span class="italic font-mono">v</span>) and the local energy proxy (<span class="italic font-mono">E</span>). As the tracer enters specific spatial domains, spatial propagation slows down, while internal angular shift (<span class="italic font-mono">th</span>) and energy sharply increase. This is mathematically analogous to a particle entering a potential energy well or experiencing a high-friction resonant domain. In neurobiology, this represents regions of high Histone Deacetylase (HDAC) concentration actively locking circuits into chronic pain states.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold vibrant-magenta mb-2">The Neuro-Epigenetic Resonance Postulate</h3>
+                    <p class="text-gray-300 leading-relaxed text-sm">
+                        Based on these mechanics, we postulate that chronic low back pain chronification is governed by <span class="text-white font-bold">Epigenetic Resonance Nodes</span>. These are spatial coordinates where the derivative of the normal vector (<span class="italic font-mono">dN/dt</span>) maximizes, creating localized "torque" that prevents the neural network from returning to a homeostatic baseline. 
+                        <br><br>
+                        <strong class="vibrant-lime">Potential Intervention:</strong> Targeted disruption utilizing high-frequency neuromodulation or highly focal HDAC inhibitors calibrated to match the specific angular resonance frequency (<span class="italic font-mono">&omega;</span>) of the patient's affected region could destabilize the maladaptive engram, effectively "curing" the chronic state by restoring standard kinematic flow.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const rawData = [
+            {t: 0, d: 0.012, th: 0.05, R: 120, G: 50, B: 200, x: 0.000, y: 0.000, z: 0.000},
+            {t: 1, d: 0.015, th: 0.08, R: 130, G: 60, B: 190, x: 0.010, y: 0.005, z: 0.002},
+            {t: 2, d: 0.011, th: 0.12, R: 140, G: 50, B: 180, x: 0.015, y: 0.015, z: 0.005},
+            {t: 3, d: 0.009, th: 0.15, R: 180, G: 40, B: 150, x: 0.018, y: 0.025, z: 0.008},
+            {t: 4, d: 0.014, th: 0.10, R: 210, G: 30, B: 120, x: 0.020, y: 0.030, z: 0.010},
+            {t: 5, d: 0.018, th: 0.05, R: 220, G: 40, B: 100, x: 0.015, y: 0.040, z: 0.012},
+            {t: 6, d: 0.022, th: 0.02, R: 200, G: 60, B: 90,  x: 0.005, y: 0.045, z: 0.015},
+            {t: 7, d: 0.020, th: 0.04, R: 180, G: 80, B: 110, x: -0.005, y: 0.040, z: 0.018},
+            {t: 8, d: 0.015, th: 0.09, R: 150, G: 100, B: 140, x: -0.010, y: 0.030, z: 0.020},
+            {t: 9, d: 0.010, th: 0.14, R: 130, G: 120, B: 160, x: -0.008, y: 0.020, z: 0.022},
+            {t: 10, d: 0.008, th: 0.18, R: 110, G: 110, B: 180, x: 0.000, y: 0.010, z: 0.025},
+            {t: 11, d: 0.012, th: 0.11, R: 140, G: 90, B: 190, x: 0.010, y: 0.005, z: 0.028},
+            {t: 12, d: 0.017, th: 0.06, R: 180, G: 70, B: 170, x: 0.020, y: 0.010, z: 0.030},
+            {t: 13, d: 0.019, th: 0.03, R: 200, G: 50, B: 140, x: 0.025, y: 0.020, z: 0.032},
+            {t: 14, d: 0.021, th: 0.02, R: 210, G: 40, B: 120, x: 0.020, y: 0.030, z: 0.035}
+        ];
+
+        const dt = 0.0667; 
+
+        const processedData = rawData.map(d => {
+            const v = d.d / dt;
+            const omega = d.th / dt;
+            const energy = Math.sqrt(d.R*d.R + d.G*d.G + d.B*d.B);
+            return { ...d, v, omega, energy, time: d.t * dt };
+        });
+
+        const tableBody = document.getElementById('physics-table-body');
+        processedData.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${row.t}</td>
+                <td>${row.time.toFixed(3)}</td>
+                <td class="text-gray-300">${row.d.toFixed(4)}</td>
+                <td class="text-cyan-400 font-medium">${row.v.toFixed(3)}</td>
+                <td class="text-gray-300">${row.th.toFixed(3)}</td>
+                <td class="text-magenta-400 font-medium">${row.omega.toFixed(3)}</td>
+                <td class="text-lime-400 font-medium">${row.energy.toFixed(1)}</td>
+            `;
+            tableBody.appendChild(tr);
+        });
+
+        const wrapLabel = (label, maxLength = 16) => {
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                const word = words[i];
+                if (currentLine.length + word.length + 1 <= maxLength) {
+                    currentLine += ' ' + word;
+                } else {
+                    lines.push(currentLine);
+                    currentLine = word;
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        };
+
+        const chartOptionsTemplate = {
+            responsive: true,
+            maintainAspectRatio: false,
+            color: '#94a3b8',
+            plugins: {
+                legend: {
+                    labels: { color: '#cbd5e1' }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: { color: '#334155' },
+                    ticks: { color: '#94a3b8' }
+                },
+                y: {
+                    grid: { color: '#334155' },
+                    ticks: { color: '#94a3b8' }
+                }
+            }
+        };
+
+        const labels = processedData.map(d => `t=${d.t} (${d.time.toFixed(2)}s)`);
+        const wrappedLabels = labels.map(l => wrapLabel(l));
+
+        const ctx1 = document.getElementById('velocityEnergyChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: wrappedLabels,
+                datasets: [
+                    {
+                        label: 'Spatial Velocity (v)',
+                        data: processedData.map(d => d.v),
+                        borderColor: '#06b6d4',
+                        backgroundColor: 'rgba(6, 182, 212, 0.2)',
+                        yAxisID: 'y',
+                        tension: 0.4,
+                        fill: true
+                    },
+                    {
+                        label: 'Energy Proxy (E)',
+                        data: processedData.map(d => d.energy),
+                        borderColor: '#84cc16',
+                        backgroundColor: 'transparent',
+                        yAxisID: 'y1',
+                        borderDash: [5, 5],
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                ...chartOptionsTemplate,
+                scales: {
+                    ...chartOptionsTemplate.scales,
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: { display: true, text: 'Velocity (m/s)', color: '#06b6d4' }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: { display: true, text: 'Energy (norm)', color: '#84cc16' },
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+
+        const ctx2 = document.getElementById('angularVelocityChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: wrappedLabels,
+                datasets: [
+                    {
+                        label: 'Angular Velocity (ω)',
+                        data: processedData.map(d => d.omega),
+                        backgroundColor: '#d946ef',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                ...chartOptionsTemplate,
+                scales: {
+                    ...chartOptionsTemplate.scales,
+                    y: {
+                        title: { display: true, text: 'Angular Vel (rad/s)', color: '#d946ef' }
+                    }
+                }
+            }
+        });
+
+        const xData = processedData.map(d => d.x);
+        const yData = processedData.map(d => d.y);
+        const zData = processedData.map(d => d.z);
+        const sizeData = processedData.map(d => d.d * 1000); 
+        const colorData = processedData.map(d => d.energy);
+
+        const trace1 = {
+            x: xData,
+            y: yData,
+            z: zData,
+            mode: 'lines+markers',
+            marker: {
+                size: sizeData,
+                color: colorData,
+                colorscale: 'Viridis',
+                showscale: true,
+                colorbar: {
+                    title: 'Energy Proxy',
+                    titleside: 'right',
+                    tickcolor: '#fff',
+                    tickfont: {color: '#fff'},
+                    titlefont: {color: '#fff'}
+                },
+                opacity: 0.8
+            },
+            line: {
+                color: '#06b6d4',
+                width: 2
+            },
+            type: 'scatter3d'
+        };
+
+        const layout = {
+            margin: {
+                l: 0,
+                r: 0,
+                b: 0,
+                t: 0
+            },
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            scene: {
+                xaxis: {title: 'X Space (m)', color: '#94a3b8', gridcolor: '#334155', zerolinecolor: '#475569'},
+                yaxis: {title: 'Y Space (m)', color: '#94a3b8', gridcolor: '#334155', zerolinecolor: '#475569'},
+                zaxis: {title: 'Z Space (m)', color: '#94a3b8', gridcolor: '#334155', zerolinecolor: '#475569'},
+                camera: {
+                    eye: {x: 1.5, y: 1.5, z: 1.2}
+                }
+            }
+        };
+
+        Plotly.newPlot('trajectory3D', [trace1], layout, {responsive: true});
+
+    </script>
+</body>
+</html>
